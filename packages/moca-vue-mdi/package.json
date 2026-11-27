@@ -16,5 +16,17 @@
     "vue": ">=3.4"
   },
   "license": "MIT",
-  "author": "teammoca"
+  "author": "teammoca",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/javakorea/MOCAVUE.git",
+    "directory": "packages/moca-vue-mdi"
+  },
+  "homepage": "https://github.com/javakorea/MOCAVUE#readme",
+  "bugs": {
+    "url": "https://github.com/javakorea/MOCAVUE/issues"
+  }
 }
