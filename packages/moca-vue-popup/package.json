@@ -1,0 +1,20 @@
+{
+  "name": "@teammoca/vue-popup",
+  "version": "0.1.0",
+  "description": "MOCA Vue Popup — 화면(컴포넌트)을 모달로 띄우고 결과를 받는 팝업",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "vue": ">=3.4"
+  },
+  "license": "MIT",
+  "author": "teammoca"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@teammoca/vue-echart",
+  "version": "0.1.0",
+  "description": "MOCA Vue Echart — Apache ECharts 를 감싼 차트 컴포넌트. option 만 넘기면 생성·리사이즈·해제를 관리한다",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "vue": ">=3.4",
+    "echarts": ">=5"
+  },
+  "license": "MIT",
+  "author": "teammoca"
+}

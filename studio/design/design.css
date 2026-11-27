@@ -1,0 +1,86 @@
+/* 화면 설계 — 바깥(편집기 틀)과 캔버스 안(dz- 블록 모양). 캔버스 블록 모양은 React 판 design.css 와 같은 이름 · 색만 Vue 판 */
+.designer { position: absolute; inset: 0; display: flex; flex-direction: column; outline: none; }
+.dz-head { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--bg2); flex: none; }
+.dz-head-title { font-weight: 700; }
+.dz-pick, .dz-act { font: inherit; font-size: 13px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); cursor: pointer; }
+.dz-act.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.dz-body { flex: 1; display: flex; min-height: 0; }
+
+.dz-palette { width: 210px; flex: none; overflow: auto; padding: 10px; background: var(--bg2); border-right: 1px solid var(--line); }
+.dz-cat + .dz-cat { margin-top: 14px; }
+.dz-cat-title { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--dim); margin-bottom: 6px; }
+.dz-pal-item { padding: 8px 10px; margin-bottom: 6px; border: 1px solid var(--line); border-left: 3px solid var(--moca); border-radius: 6px; background: var(--bg); cursor: grab; user-select: none; }
+.dz-pal-item:hover { border-color: var(--moca); }
+.dz-tip { margin-top: 14px; line-height: 1.5; }
+
+.dz-canvas { flex: 1; min-width: 0; overflow: auto; padding: 18px; background: var(--bg3); }
+.dz-props { width: 300px; flex: none; overflow: auto; padding: 12px; background: var(--bg2); border-left: 1px solid var(--line); }
+.dz-props-title { font-weight: 700; color: var(--moca); margin-bottom: 8px; }
+.dz-props-tools { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 12px; }
+
+/* 속성 필드 */
+.fe { display: flex; flex-direction: column; gap: 10px; }
+.fe-row { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--dim); }
+.fe-row input, .fe-row select, .fe-row textarea { padding: 5px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); font: inherit; font-size: 13px; }
+.fe-radio { display: inline-flex; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; align-self: flex-start; }
+.fe-radio button { border: 0; padding: 4px 12px; background: var(--bg); color: var(--fg); cursor: pointer; }
+.fe-radio button.on { background: var(--accent); color: #fff; }
+.fe-arr-head { display: flex; align-items: center; gap: 6px; }
+.fe-arr-head .fe-mini { margin-left: auto; }
+.fe-arr li { border: 1px solid var(--line); border-radius: 5px; margin-top: 4px; background: var(--bg); }
+.fe-arr-sum { display: flex; align-items: center; gap: 4px; padding: 4px 6px; cursor: pointer; color: var(--fg); }
+.fe-arr-txt { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fe-sub { padding: 6px 8px 8px; border-top: 1px solid var(--line); }
+.fe-mini { border: 1px solid var(--line); background: var(--bg3); color: var(--fg); border-radius: 4px; padding: 1px 7px; font-size: 12px; cursor: pointer; }
+.fe-mini:hover { border-color: var(--accent); }
+.fe-mini.danger:hover { border-color: var(--err); color: var(--err); }
+
+.code-dlg { width: 860px; max-height: calc(100vh - 60px); }
+.code-dlg .code { flex: 1; overflow: auto; margin: 0; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; font: 12px/1.5 Consolas, 'Malgun Gothic', monospace; white-space: pre; max-height: 60vh; }
+
+/* ── 캔버스 안 ── 화면 하나 크기(MDI 탭 높이쯤)로 고정해 그리드의 「남은 높이 채우기」가 보이게. 테마는 앱과 같이 따른다(아래 다크 규칙) */
+.dz-root { height: 760px; max-width: 1280px; margin: 0 auto; padding: 12px; box-sizing: border-box; font: 13px/1.45 'Segoe UI', 'Malgun Gothic', sans-serif; color: #1f2937; background: #fff; border-radius: 8px; box-shadow: 0 6px 24px rgba(0, 0, 0, .12); }
+.dz-root-col { display: flex; flex-direction: column; height: 100%; }
+.dz-cell { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.dz-cell > .dzb { flex: 1; }
+
+.dzb { position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; border: 1px solid transparent; border-radius: 6px; }
+.dzb:hover { border-color: #b5e3cd; }
+.dzb.sel { border-color: #42b883; box-shadow: 0 0 0 2px rgba(66, 184, 131, .25); }
+.dzb-handle { position: absolute; z-index: 3; top: -9px; left: 8px; padding: 0 6px; font-size: 11px; line-height: 16px; border-radius: 4px; background: #42b883; color: #fff; cursor: grab; opacity: 0; user-select: none; white-space: nowrap; }
+.dzb:hover > .dzb-handle, .dzb.sel > .dzb-handle { opacity: 1; }
+
+.dz-drop { flex: 0 0 8px; border-radius: 4px; transition: background .1s; }
+.dz-drop.h { flex: 0 0 8px; }
+.dz-drop.live { background: rgba(66, 184, 131, .12); }
+.dz-drop.over { background: #42b883; }
+.dz-drop.empty { flex: 1 1 auto; min-height: 80px; display: flex; align-items: center; justify-content: center; border: 1px dashed #9ad8bb; color: #6b8f7d; font-size: 12px; }
+.dz-drop.empty.over { color: #fff; }
+
+.dz-title { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 2px solid #42b883; font-weight: 700; }
+.dz-title-id { color: #2f9e6b; font-size: 12px; }
+.dz-title-btn { margin-left: auto; opacity: .6; }
+.dz-dim { color: #8a8f98; font-weight: 400; font-size: 12px; }
+.dz-search { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 9px 12px; border: 1px solid #d8dee5; border-radius: 6px; }
+.dz-cond { display: inline-flex; align-items: center; gap: 6px; }
+.dz-cond label { color: #6b7280; }
+.dz-input { display: inline-block; min-width: 120px; height: 26px; line-height: 24px; padding: 0 8px; border: 1px solid #c4ccd5; border-radius: 5px; font-size: 12px; color: #6b7280; box-sizing: border-box; }
+.dz-btn { padding: 4px 14px; border: 1px solid #c4ccd5; border-radius: 5px; }
+.dz-grid { flex: 1; min-height: 160px; height: 100%; }
+.dz-split-wrap { flex: 1; display: flex; flex-direction: column; min-height: 160px; height: 100%; border: 1px dashed #9ad8bb; border-radius: 6px; padding: 4px; box-sizing: border-box; }
+.dz-split-tag { font: 11px Consolas, monospace; color: #2f9e6b; padding: 0 4px 4px; }
+.dz-split { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.dz-split.h { flex-direction: row; }
+.dz-text { padding: 8px 12px; color: #4b5563; white-space: pre-wrap; background: #f3f8f5; border-radius: 6px; }
+.dz-fab { display: inline-block; align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: #42b883; color: #fff; font-weight: 600; }
+.dz-fab .dz-dim { color: #e0f5ea; }
+
+/* 다크 테마 — 캔버스 안 그리드가 앱 다크 테마를 따르므로 캔버스도 같이 어둡게(밝은 판 위에 어두운 그리드가 뜨지 않게) */
+:root[data-theme='dark'] .dz-root { color: #d8dee4; background: #16191d; box-shadow: 0 6px 24px rgba(0, 0, 0, .5); }
+:root[data-theme='dark'] .dz-search { border-color: #30363d; }
+:root[data-theme='dark'] .dz-cond label, :root[data-theme='dark'] .dz-input { color: #9aa4af; }
+:root[data-theme='dark'] .dz-input, :root[data-theme='dark'] .dz-btn { border-color: #3a424b; }
+:root[data-theme='dark'] .dz-text { color: #b8c1ca; background: #1e232a; }
+:root[data-theme='dark'] .dz-title-id, :root[data-theme='dark'] .dz-split-tag { color: #5fd3a0; }
+:root[data-theme='dark'] .dzb:hover { border-color: #2c5a45; }
+:root[data-theme='dark'] .dz-drop.empty { border-color: #2c5a45; color: #7fa995; }

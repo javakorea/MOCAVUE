@@ -1,0 +1,40 @@
+{
+  "name": "moca_vue",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "vite --port 5174 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vite build && node tools/deploy.cjs"
+  },
+  "dependencies": {
+    "@teammoca/vue-echart": "*",
+    "@teammoca/vue-floating-button": "*",
+    "@teammoca/vue-grid": "*",
+    "@teammoca/vue-input-calendar": "*",
+    "@teammoca/vue-layout": "*",
+    "@teammoca/vue-mdi": "*",
+    "@teammoca/vue-msgbox": "*",
+    "@teammoca/vue-popup": "*",
+    "@teammoca/vue-schedule-calendar": "*",
+    "@teammoca/vue-search-combo": "*",
+    "@teammoca/vue-tran": "*",
+    "echarts": "^6.0.0",
+    "vue": "^3.5.45"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.11",
+    "vite": "^8.2.0"
+  },
+  "license": "MIT",
+  "author": "teammoca",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/javakorea/MOCAVUE.git"
+  }
+}

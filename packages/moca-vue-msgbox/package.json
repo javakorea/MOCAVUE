@@ -1,0 +1,20 @@
+{
+  "name": "@teammoca/vue-msgbox",
+  "version": "0.1.0",
+  "description": "MOCA Vue MsgBox — 알림·확인·진행 모달(명령형 API)",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "vue": ">=3.4"
+  },
+  "license": "MIT",
+  "author": "teammoca"
+}

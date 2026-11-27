@@ -1,0 +1,20 @@
+{
+  "name": "@teammoca/vue-grid",
+  "version": "0.1.0",
+  "description": "MOCA Vue Grid — 가상 스크롤 · 컬럼 리사이징 · 특수컬럼(행상태/행번호/삭제체크)을 갖춘 업무용 Vue 그리드",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "vue": ">=3.4"
+  },
+  "license": "MIT",
+  "author": "teammoca"
+}

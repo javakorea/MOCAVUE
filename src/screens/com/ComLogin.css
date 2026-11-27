@@ -1,0 +1,150 @@
+/* 로그인 화면 — MOCA COM_LOGIN 대응 · Vue 판 디자인
+   분위기: Vue·Vite 계열 문서 사이트 — 어두운 바탕, Vue 녹색→청록 그라데이션 강조, 미니멀 카드, 고정폭 글꼴 포인트.
+   React 판(밝은 흰 바탕 · 파랑 · 둥근 큰 입력칸)과 일부러 반대로 간다. 테마 선택과 무관하게 늘 어둡다 */
+.com-login {
+  --vl-bg: #16181d;
+  --vl-card: #1d2026;
+  --vl-line: #2c313a;
+  --vl-text: #e3e6ea;
+  --vl-sub: #959da8;
+  --vl-green: #42b883;
+  --vl-teal: #33c2c8;
+  --vl-mono: 'JetBrains Mono', 'D2Coding', Consolas, 'Courier New', monospace;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--vl-bg);
+  color: var(--vl-text);
+  font-family: Inter, 'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;
+}
+
+/* 뒤의 번진 빛 두 개 — 녹색(좌상) · 청록(우하) */
+.com-login::before,
+.com-login::after {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+.com-login::before { left: -140px; top: -160px; background: var(--vl-green); }
+.com-login::after { right: -160px; bottom: -180px; background: var(--vl-teal); opacity: 0.2; }
+
+/* 바닥 격자 — 문서 사이트의 차분한 배경 무늬 */
+.com-login-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+
+.com-login-box {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 340px;
+  padding: 30px 28px 24px;
+  border: 1px solid var(--vl-line);
+  border-radius: 14px;
+  background: rgba(29, 32, 38, 0.86);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.com-login-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.com-login-logo b {
+  background: linear-gradient(120deg, var(--vl-green) 25%, var(--vl-teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.com-login-mark { width: 30px; height: 26px; flex: none; }
+
+/* 부제 — 고정폭 글꼴로 「명령줄」 같은 포인트 */
+.com-login-sub {
+  margin: -2px 0 10px;
+  font-family: var(--vl-mono);
+  font-size: 0.76rem;
+  color: var(--vl-sub);
+  text-align: center;
+}
+.com-login-sub::before { content: "$ "; color: var(--vl-green); }
+
+.com-login-input {
+  padding: 10px 12px;
+  border: 1px solid var(--vl-line);
+  border-radius: 8px;
+  background: #15171b;
+  color: var(--vl-text);
+  font-size: 0.92rem;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.com-login-input:focus {
+  border-color: var(--vl-green);
+  box-shadow: 0 0 0 3px rgba(66, 184, 131, 0.18);
+}
+
+.com-login-btn {
+  margin-top: 4px;
+  padding: 10px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--vl-green), var(--vl-teal));
+  color: #0b1712;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.com-login-btn:hover { filter: brightness(1.08); }
+.com-login-btn:disabled { opacity: 0.6; cursor: default; }
+
+/* 보조 버튼(서버 없이 둘러보기) — 테두리만 */
+.com-login-btn.com-login-offline {
+  margin-top: 0;
+  background: transparent;
+  color: var(--vl-text);
+  border: 1px solid var(--vl-line);
+  font-weight: 600;
+}
+.com-login-btn.com-login-offline:hover { border-color: var(--vl-green); color: var(--vl-green); filter: none; }
+
+.com-login-msg {
+  color: #ff8a80;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.com-login-hint {
+  margin-top: 4px;
+  font-family: var(--vl-mono);
+  color: var(--vl-sub);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .com-login-box { width: calc(100vw - 32px); padding: 26px 20px 20px; }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@teammoca/vue-floating-button",
+  "version": "0.1.0",
+  "description": "MOCA Vue FloatingButton — 화면 위에 떠 있는 원형/알약형 액션 버튼(FAB)",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "vue": ">=3.4"
+  },
+  "license": "MIT",
+  "author": "teammoca"
+}

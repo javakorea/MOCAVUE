@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="moca-vue-guide-version" content="0.2">
+<meta name="moca-vue-guide-date" content="2026-11-19">
+<title>MOCA Vue 가이드</title>
+<style>
+  /* MOCA React 가이드와 같은 컨셉: 밝은 종이 톤 단일 디자인(화면 그대로 인쇄) */
+  *{ box-sizing:border-box; print-color-adjust:exact; }
+  :root{
+    --ink:#1d2833; --sub:#49566b; --muted:#84909f; --line:#d9e1ea;
+    --primary:#2f8f5b; --primary-d:#22704a; --soft:#eaf6ef; --accent:#1673b6;
+    --code-bg:#f4f6f9; --code-ink:#26303c;
+    --mono:'Consolas','D2Coding','Menlo',monospace;
+    --sans:'Pretendard','Malgun Gothic','맑은 고딕',-apple-system,'Segoe UI',sans-serif;
+  }
+  html,body{ margin:0; padding:0; }
+  body{ font-family:var(--sans); color:var(--ink); font-size:14px; line-height:1.7; background:#fff; }
+  .wrap{ max-width:880px; margin:0 auto; padding:32px 22px 90px; }
+  h1,h2,h3{ line-height:1.35; margin:0; }
+  h1{ font-size:1.7rem; }
+  h2{ font-size:1.25rem; color:var(--primary-d); border-bottom:2px solid var(--line); padding-bottom:8px; margin:52px 0 14px; }
+  h3{ font-size:1.02rem; color:var(--accent); margin:30px 0 8px; }
+  p{ margin:.55em 0; }
+  ul{ margin:.4em 0 .8em; padding-left:1.5em; }
+  li{ margin:.22em 0; }
+  a{ color:var(--primary); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  code{ font-family:var(--mono); font-size:.9em; background:var(--code-bg); padding:1px 5px; border-radius:4px; color:var(--code-ink); }
+  pre{ background:var(--code-bg); border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow-x:auto; line-height:1.55; }
+  pre code{ background:none; padding:0; font-size:12.5px; display:block; }
+  table{ border-collapse:collapse; width:100%; margin:.7em 0 1em; font-size:13px; }
+  th,td{ border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+  th{ background:var(--soft); color:var(--primary-d); font-weight:700; white-space:nowrap; }
+  .note{ background:var(--soft); border-left:4px solid var(--primary); border-radius:0 8px 8px 0; padding:10px 14px; margin:.8em 0; }
+  .meta{ color:var(--muted); font-size:.85rem; margin:6px 0 26px; }
+  .toc{ background:var(--code-bg); border:1px solid var(--line); border-radius:10px; padding:16px 20px; }
+  .toc b{ color:var(--primary-d); }
+  .kbd{ font-family:var(--mono); font-size:.85em; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; background:#fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>MOCA Vue 가이드</h1>
+<div class="meta">v0.3 · 2026-11-19 — MOCA 프레임워크의 Vue 3 구현체. MOCA React 와 같은 패키지 구성 · 같은 API 이름을 씁니다.</div>
+
+<div class="toc">
+<b>차례</b>
+<ul>
+  <li><a href="#s1">1. MOCA Vue 란</a></li>
+  <li><a href="#s2">2. 데모 화면 둘러보기</a></li>
+  <li><a href="#s3">3. 설치와 첫 화면</a></li>
+  <li><a href="#s4">4. 패키지</a></li>
+  <li><a href="#s5">5. MOCA React 에서 옮기기 — 이름 대응</a></li>
+  <li><a href="#s6">6. 컴포넌트별 사용 예</a></li>
+  <li><a href="#s7">7. MOCA Vue Studio — 브라우저에서 화면 만들기</a></li>
+</ul>
+</div>
+
+<h2 id="s1">1. MOCA Vue 란</h2>
+<p>MOCA 의 업무 화면 컴포넌트(레이아웃 · 대용량 그리드 · MDI 탭 · 팝업 · 메시지박스 · 서버 통신)를 <b>Vue 3</b> 컴포넌트로 제공하는 프론트엔드 프레임워크입니다.
+화면은 <code>&lt;script setup&gt;</code> SFC 로 작성하고, 필요한 패키지만 골라 프로젝트에 더합니다.</p>
+<div class="note">MOCA React 와 <b>속성 · 메서드 · 함수 이름이 같습니다.</b> 디자인(CSS)과 테마도 같아서, 두 판으로 만든 화면이 같은 모양으로 보입니다.
+프로젝트의 백엔드 API 와 연결하며, 입력·출력 형식을 맞추면 MOCA · MOCA React 와 같은 API 를 사용할 수 있습니다.</div>
+
+<h2 id="s2">2. 데모 화면 둘러보기</h2>
+<ul>
+  <li>로그인 화면에서 데모 계정으로 들어가거나 <b>[서버 없이 둘러보기]</b> 를 누르면 샘플 화면이 열립니다.</li>
+  <li>상단 메뉴가 그룹, 좌측 메뉴가 그 그룹의 화면입니다. 화면은 탭으로 열리고, 탭바 오른쪽 버튼으로 <b>화면을 좌우로 나눠</b> 탭을 끌어 옮길 수 있습니다. 옮겨도 화면의 입력값 · 스크롤 · 선택이 그대로 남습니다.</li>
+  <li><b>가상 그리드</b> — 10만 행. 툴바의 찾기 · 행높이, 헤더의 정렬 · 필터, 컬럼 경계 드래그로 폭 조절.</li>
+  <li><b>편집 · 엑셀 그리드</b> — 칸을 더블클릭해 고치고 Enter(Tab 옆 칸, Esc 취소). 고친 행에 <code>U</code> 가 붙습니다. 다단 헤더 · 가로 병합 · 합계행 · 엑셀 내려받기.</li>
+  <li><b>레이아웃</b> — 비율 버튼으로 분할을 바꾸고, <span class="kbd">Alt</span>+<span class="kbd">L</span> 로 골격(칸 구조)을 봅니다.</li>
+  <li><b>메시지박스 · 팝업</b> — 알림 · 확인 · 선택목록 · 진행 모달, 팝업 열기와 결과 받기.</li>
+  <li><b>날짜 선택 · 기간 선택 · 붙박이 달력</b> — 연/연월/일자/일시, 빠른선택(당월 · 전월 …) · 최대 기간, 공휴일과 비영업일 표시.</li>
+  <li><b>일정 달력</b> — 여러 날 일정 막대, 날짜를 누르면 그 날 일정 목록.</li>
+  <li><b>검색 콤보</b> — 몇 글자 치면 목록이 좁혀지고 ↑↓ · Enter 로 고릅니다. 상단의 메뉴 검색도 같은 컴포넌트입니다.</li>
+  <li><b>차트 · 플로팅 버튼</b> — 화면 크기를 따라 다시 그리는 차트, 꾹 눌러 옮기는 떠 있는 버튼.</li>
+</ul>
+
+<h2 id="s3">3. 설치와 첫 화면</h2>
+<pre><code>npm install @teammoca/vue-layout @teammoca/vue-grid @teammoca/vue-mdi \
+            @teammoca/vue-popup @teammoca/vue-msgbox @teammoca/vue-tran</code></pre>
+<p>메시지박스 · 팝업은 앱 루트에 호스트를 한 번 둡니다.</p>
+<pre><code>&lt;!-- App.vue --&gt;
+&lt;template&gt;
+  &lt;MocaVueMsgHost /&gt;
+  &lt;MocaVuePopupHost /&gt;
+  ...
+&lt;/template&gt;</code></pre>
+<p>화면 골격은 레이아웃 → 타이틀 → 내용 순서입니다.</p>
+<pre><code>&lt;script setup&gt;
+import { markRaw } from 'vue'
+import { MocaVueLayout } from '@teammoca/vue-layout'
+import { MocaVueGrid } from '@teammoca/vue-grid'
+
+const columns = [
+  { key: 'name', title: '이름' },
+  { key: 'dept', title: '부서', width: 110 },
+  { key: 'salary', title: '연봉', width: 130, align: 'right', format: (v) =&gt; Number(v).toLocaleString() },
+]
+const rows = markRaw(loadRows())   // 대용량은 markRaw 로 넘긴다
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;MocaVueLayout layout="vfit:auto"&gt;
+    &lt;h3&gt;사원 목록&lt;/h3&gt;
+    &lt;MocaVueGrid label="사원" :columns="columns" :data="rows" search sortable filterable /&gt;
+  &lt;/MocaVueLayout&gt;
+&lt;/template&gt;</code></pre>
+
+<h2 id="s4">4. 패키지</h2>
+<table>
+<tr><th>패키지</th><th>내보내는 것</th><th>하는 일</th></tr>
+<tr><td><code>@teammoca/vue-layout</code></td><td><code>MocaVueLayout</code></td><td>방향(v/h) + 비율 토큰 하나로 반응형 분할</td></tr>
+<tr><td><code>@teammoca/vue-grid</code></td><td><code>MocaVueGrid</code></td><td>가상 스크롤 · 정렬/필터 · 찾기 · 트리 · 소계/합계 · 병합 · 셀 편집 · 다단 헤더 · 엑셀</td></tr>
+<tr><td><code>@teammoca/vue-mdi</code></td><td><code>MocaVueMdi</code></td><td>탭 · 좌우 화면분할 · 탭 드래그 이동(화면 상태 보존)</td></tr>
+<tr><td><code>@teammoca/vue-popup</code></td><td><code>popup</code> · <code>MocaVuePopupHost</code></td><td>화면을 팝업으로 열고 결과 받기</td></tr>
+<tr><td><code>@teammoca/vue-msgbox</code></td><td><code>msgbox</code> · <code>MocaVueMsgHost</code></td><td>알림 · 확인 · 선택목록 · 진행 모달</td></tr>
+<tr><td><code>@teammoca/vue-tran</code></td><td><code>tran</code> · <code>configureTran</code> · <code>useSelect</code></td><td>서버 통신(CSRF · 세션 · 인증 실패 처리) + 선언형 조회 컴포저블</td></tr>
+<tr><td><code>@teammoca/vue-floating-button</code></td><td><code>MocaVueFloatingButton</code></td><td>떠 있는 액션 버튼</td></tr>
+<tr><td><code>@teammoca/vue-input-calendar</code></td><td><code>MocaVueInputCalendar</code> · <code>MocaVueMultiCalendar</code> · <code>MocaVueCalendar</code> · <code>mdate</code></td><td>날짜 입력 · 기간 입력(빠른선택 · 최대 기간) · 붙박이 달력(공휴일 · 비영업일)</td></tr>
+<tr><td><code>@teammoca/vue-search-combo</code></td><td><code>MocaVueSearchCombo</code></td><td>타이핑으로 좁혀 고르는 검색형 콤보</td></tr>
+<tr><td><code>@teammoca/vue-echart</code></td><td><code>MocaVueEchart</code></td><td>ECharts 차트 — option 만 넘기면 생성 · 리사이즈 · 해제</td></tr>
+<tr><td><code>@teammoca/vue-schedule-calendar</code></td><td><code>MocaVueScheduleCalendar</code></td><td>월간 일정 달력 — 연속일정 · 정렬 · 공휴일/날씨 표기</td></tr>
+</table>
+<p>MOCA React 와 같은 11종 구성입니다.</p>
+
+<h2 id="s5">5. MOCA React 에서 옮기기 — 이름 대응</h2>
+<table>
+<tr><th>MOCA React</th><th>MOCA Vue</th></tr>
+<tr><td><code>MocaReactGrid</code> 등 컴포넌트</td><td><code>MocaVueGrid</code> — 접두어만 바뀝니다</td></tr>
+<tr><td><code>onRowSelected={fn}</code></td><td><code>@row-selected="fn"</code> (<code>:onRowSelected="fn"</code> 도 됩니다)</td></tr>
+<tr><td><code>onCellEdit</code> · <code>onTabClose</code> · <code>onActiveChange</code></td><td><code>@cell-edit</code> · <code>@tab-close</code> · <code>@active-change</code></td></tr>
+<tr><td><code>ref.current.setRatio('h7:3')</code></td><td><code>layoutRef.value.setRatio('h7:3')</code></td></tr>
+<tr><td>컬럼 <code>render: (v) =&gt; &lt;b&gt;{v}&lt;/b&gt;</code></td><td><code>render: (v) =&gt; h('b', v)</code> 또는 슬롯 <code>#cell-컬럼키="{ value, row }"</code></td></tr>
+<tr><td>MDI 탭 <code>content: &lt;Screen /&gt;</code></td><td><code>content: h(Screen, { menuInfo })</code></td></tr>
+<tr><td>팝업 화면 <code>function Pop({ data, close })</code></td><td><code>defineProps(['data', 'close'])</code></td></tr>
+<tr><td><code>msgbox.alert(&lt;&gt;성공 &lt;b&gt;12건&lt;/b&gt;&lt;/&gt;)</code></td><td><code>msgbox.alert(h('span', ['성공 ', h('b', '12건')]))</code></td></tr>
+<tr><td><code>useSelect(queryId, params)</code></td><td>같습니다 — params 는 객체 · ref · reactive · getter 모두 됩니다</td></tr>
+<tr><td>달력 <code>onChange</code> · <code>onDateSelected</code> · <code>onTermSelected</code></td><td><code>@change</code> · <code>@date-selected</code> · <code>@term-selected</code> (값은 <code>v-model:value</code> · <code>v-model:from/to</code> 로도)</td></tr>
+<tr><td>붙박이·일정 달력 <code>onSelect</code> · <code>onViewChange</code> · <code>onMonthChange</code> · <code>onDayClick</code></td><td><code>@select</code> · <code>@view-change</code> · <code>@month-change</code> · <code>@day-click</code></td></tr>
+<tr><td>검색 콤보 <code>onChange(value, item, changed)</code></td><td><code>@change</code> — 인자가 같습니다 (<code>v-model:value</code> 도 됩니다)</td></tr>
+</table>
+<div class="note">그리드의 <code>data</code> 는 화면이 소유합니다. 다시 조회할 때는 <b>배열을 통째로 바꿔 넣습니다</b>(같은 배열에 push 하지 않습니다). MOCA React 와 같은 약속입니다.</div>
+
+<h2 id="s6">6. 컴포넌트별 사용 예</h2>
+<h3>레이아웃</h3>
+<pre><code>&lt;MocaVueLayout ref="body" layout="h3:7"&gt;   &lt;!-- 좌 3 : 우 7 --&gt;
+  &lt;MocaVueGrid ... /&gt;
+  &lt;MocaVueGrid ... /&gt;
+&lt;/MocaVueLayout&gt;
+body.value.setRatio('h0:10')                 // 왼쪽 접기</code></pre>
+<p>토큰: 숫자(비율 · 0 은 접기) · <code>240px</code>(고정) · <code>fit</code>(내용 크기) · <code>auto</code>(남은 공간). 768px 이하에서는 세로로 쌓입니다.</p>
+
+<h3>그리드 — 편집과 저장</h3>
+<pre><code>&lt;MocaVueGrid ref="grid" :columns="columns" :data="rows" editable excel="사원목록"
+  @cell-edit="(row, idx, key, value, old) =&gt; ..." /&gt;
+
+const changed = grid.value.getChangedRows()   // _status 가 C/U/D 인 행
+await tran.save({ insertQueryId: 'insertX', updateQueryId: 'updateX', list: changed })</code></pre>
+<p>컬럼 <code>editType</code>: <code>text</code> · <code>number</code> · <code>select</code>(<code>options: [{ cd, nm }]</code>) · <code>checkbox</code> · <code>date</code>. 집계는 <code>calc: 'sum'|'count'|'avg'|'min'|'max'</code>, 세로 병합은 <code>merge: true</code>, 트리는 <code>cellType: 'tree'</code>.</p>
+
+<h3>팝업</h3>
+<pre><code>const row = await popup.open(PopItemSearch, { title: '품목 검색', width: 640, data: { keyword } })
+if (row) item.value = row        // 취소면 undefined
+
+// PopItemSearch.vue
+const props = defineProps(['data', 'close'])
+props.close(selectedRow)          // 확정 — close() 는 취소</code></pre>
+
+<h3>메시지박스</h3>
+<pre><code>if (!(await msgbox.confirm('저장하시겠습니까?'))) return
+msgbox.showProgress('저장 중입니다')
+...
+msgbox.hideProgress()
+await msgbox.alert('저장되었습니다.')</code></pre>
+
+<h3>달력</h3>
+<pre><code>&lt;MocaVueInputCalendar v-model:value="ymd" default-value="오늘" /&gt;               &lt;!-- 값은 '20261119' 같은 숫자 문자열 --&gt;
+&lt;MocaVueMultiCalendar default-value="당월" :max-term-by-month="3"
+  @term-selected="({ from, to }) =&gt; search(from, to)" /&gt;
+&lt;MocaVueCalendar :day-info="{ '20261225': { holi: '성탄절', off: true } }" weekend-off legend
+  @view-change="(ym) =&gt; loadHolidays(ym)" /&gt;</code></pre>
+<p><code>dateType</code> 하나가 값 자릿수 · 팝업 모드 · 표시형식을 정합니다: <code>yyyy</code> · <code>yyyyMM</code> · <code>yyyyMMdd</code>(기본) · <code>yyyyMMddHHmm</code> · <code>yyyyMMddHHmmss</code>.</p>
+
+<h3>검색 콤보</h3>
+<pre><code>&lt;MocaVueSearchCombo :list="[{ cd: '1000', nm: '서울' }, ...]" v-model:value="city" /&gt;
+&lt;MocaVueSearchCombo :list="items" cd-key="code" nm-key="name" display-format="[[value]] [label]" /&gt;</code></pre>
+
+<h3>차트</h3>
+<pre><code>&lt;MocaVueEchart :option="{ xAxis: { type: 'category', data: months }, yAxis: {}, series: [{ type: 'bar', data: sales }] }" /&gt;</code></pre>
+<p>option 문법은 ECharts 그대로입니다. 크기가 바뀌면 저절로 다시 그리고, 테마는 기본으로 화면의 라이트/다크를 따릅니다.</p>
+
+<h3>일정 달력</h3>
+<pre><code>&lt;MocaVueScheduleCalendar ref="cal" :schedules="items" today-flag
+  @month-change="(ym) =&gt; (items = fetchMonth(ym))"
+  @day-click="(day) =&gt; (dayList = cal.getDayItems(day.ymd))" /&gt;</code></pre>
+<p>일정은 <code>{ start, end, title, time, done, bg, fg }</code> 형식입니다. 여러 날 일정은 이어진 막대로, 완료한 일정은 뒤로 정렬해 그립니다.</p>
+
+<h3>서버 통신</h3>
+<pre><code>configureTran({ onAuthFail: () =&gt; showLogin() })
+const cond = reactive({ USER_NM: '' })
+const { rows, loading, error, reload } = useSelect('selectUserList', cond)   // 조건이 바뀌면 다시 조회</code></pre>
+
+<h2 id="s7">7. MOCA Vue Studio — 브라우저에서 화면 만들기</h2>
+<p>화면(<code>.vue</code>)을 브라우저에서 편집하는 웹 IDE 입니다. MOCA React Studio 와 같은 기능을 Vue 문법으로 제공합니다.
+<code>npm run dev</code> 뒤 <code>http://localhost:5174/studio.html</code> 로 엽니다. 제목줄의 <b>코드 | 화면 설계</b> 로 두 방식을 오갑니다.</p>
+<table>
+<tr><th>기능</th><th>쓰는 법</th></tr>
+<tr><td>작업 공간</td><td><b>이 저장소</b> = 스튜디오를 띄운 개발 서버의 파일(저장하면 미리보기가 바로 바뀝니다) · <b>로컬 폴더</b> = 이 PC 의 폴더(Chrome·Edge, 미리보기 없음). 배포된 스튜디오에서는 로컬 폴더만 씁니다</td></tr>
+<tr><td>자동완성 · 호버</td><td><code>&lt;template&gt;</code> 안에서 <code>&lt;Moca</code> → 컴포넌트(고르면 <code>&lt;script setup&gt;</code> 에 <code>import</code> 줄도 들어갑니다) · 태그 안 → 속성(kebab-case) · <code>:</code> 를 치면 바인딩 · <code>@</code> 를 치면 이벤트 · <code>v-model:</code> (설명 포함, 이미 쓴 것은 빠집니다) · 스크립트에서 <code>ref="grid"</code> 를 붙인 컴포넌트는 <code>grid.value.</code> 에서 그 메서드만 · <code>tran.</code> · <code>msgbox.</code> · <code>popup.</code> · 이름 위에 마우스를 올리면 설명이 나옵니다</td></tr>
+<tr><td>Outline · 속성 · 팔레트</td><td>오른쪽 패널. Outline 은 템플릿의 컴포넌트 태그 트리(누르면 그 줄로), 속성은 커서가 든 태그의 속성 · 이벤트 표(쓴 것은 굵게 · 값 표시), 팔레트는 누르면 커서 자리에 <code>&lt;컴포넌트 /&gt;</code> 와 import 를 넣습니다</td></tr>
+<tr><td>미리보기</td><td>지금 파일이 메뉴 화면(<code>src/screens/registry.js</code> 에 등록된 것)이면 오른쪽 앱에서 그 화면을 엽니다. Ctrl+S 로 저장하면 그 자리에서 바뀝니다. 처음 한 번은 앱 로그인(또는 오프라인 둘러보기)이 필요합니다</td></tr>
+<tr><td>＋ 새 화면</td><td>메뉴 이름 · 컴포넌트 이름 · 그룹 · 템플릿(빈 화면 / 조회 그리드)을 고르면 <code>src/screens/이름.vue</code> 를 표준 골격(<code>ComTitle</code> + <code>MocaVueLayout</code>)으로 만들고 <code>registry.js</code> 에 lazy 한 줄 + 메뉴 한 줄을 넣습니다</td></tr>
+<tr><td>화면 설계</td><td>제목줄 · 검색조건 · 목록 그리드 · 칸 나누기(<code>MocaVueLayout</code>) · 안내문 · 떠 있는 버튼을 끌어 놓고(또는 눌러서) 오른쪽에서 값(라벨 · queryId · 컬럼 · 비율)을 고칩니다. 블록은 왼쪽 위 ⠿ 손잡이로 옮깁니다. <b>화면으로 만들기</b> = 위 「새 화면」과 같은 등록 + 설계를 <code>studio/designs/이름.json</code> 에 남깁니다. 저장한 설계는 다시 열어 <b>다시 만들기</b>로 코드를 덮을 수 있습니다(손으로 고친 코드는 덮이므로 묻습니다). 설계 파일 모양은 MOCA React Studio 와 같아 서로 열 수 있습니다</td></tr>
+</table>
+<p>자동완성 · 호버 · 속성 표는 전부 <code>docs/catalog.js</code>(컴포넌트의 속성 · 이벤트 · ref 메서드 목록) 하나에서 읽습니다. 컴포넌트를 고치면 이 파일도 함께 고칩니다.
+편집기(Monaco)는 배포본에 넣지 않고 <code>/vendor/monaco-editor_0.52.2/</code> 경로의 사본을 불러옵니다 — 개발 서버에서 다른 위치를 쓰려면 환경변수 <code>MOCA_MONACO_DIR</code> 로 정합니다.
+개발 서버의 파일 API 는 이 PC 에서 온 요청만 받고, 저장소 안의 정해진 폴더 · 허용 확장자만 씁니다.</p>
+
+</div>
+</body>
+</html>

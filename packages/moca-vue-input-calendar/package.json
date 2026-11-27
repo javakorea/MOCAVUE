@@ -1,0 +1,20 @@
+{
+  "name": "@teammoca/vue-input-calendar",
+  "version": "0.1.0",
+  "description": "MOCA Vue InputCalendar — 날짜 입력 · 기간 입력 · 붙박이 달력",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "vue": ">=3.4"
+  },
+  "license": "MIT",
+  "author": "teammoca"
+}
