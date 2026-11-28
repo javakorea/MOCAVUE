@@ -46,3 +46,15 @@ npm run build    # dist/
 | `ref.current.setRatio()` | `ref.value.setRatio()` (defineExpose) |
 | ReactNode (`<b>…</b>`) | VNode (`h('b', …)`) 또는 슬롯 |
 | CSS class `mrg-* · mrm-* · mrl-* · mmb-* · mrp-* · mrf-*` | **그대로** — 테마·디자인을 React 판과 같이 쓴다 |
+
+## 후원
+
+MOCA는 개인이 만들고 있습니다. 도움이 되셨다면 후원으로 개발을 이어 갈 수 있게 해 주세요.
+
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/javakorea)
+
+→ <https://github.com/sponsors/javakorea>
+
+## 라이선스
+
+[MIT](LICENSE) © teammoca
